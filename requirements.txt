@@ -7,3 +7,7 @@ flask>=2.0.0
 python-levenshtein>=0.20.0
 numpy>=1.21.0
 requests>=2.25.0
+python-docx>=0.8.11
+PyPDF2>=3.0.0
+# 添加Neo4j依赖
+neo4j>=5.0.0
