@@ -1,0 +1,117 @@
+ CNC数控机床故障诊断系统开发文档
+
+ 目录
+
+1. 项目概述
+2. 系统架构
+3. 模块说明
+4. 核心算法
+5. 数据库设计
+6. API接口
+7. 开发环境
+8. 测试指南
+
+ 1. 项目概述
+
+本项目是一个基于知识图谱的CNC数控机床故障诊断问答系统，旨在通过自然语言处理和知识图谱技术，为用户提供智能化的故障诊断服务。
+
+系统采用前后端分离的架构，后端基于Python Flask框架，前端使用HTML/CSS/JavaScript技术栈，数据库采用Neo4j图数据库。
+
+ 2. 系统架构
+
+系统整体采用分层架构设计，主要包括以下几个层次：
+
+1. 表示层：Web前端界面，负责用户交互
+2. 控制层：Flask Web服务器，处理HTTP请求
+3. 业务逻辑层：核心问答引擎及相关处理模块
+4. 数据访问层：Neo4j数据库访问接口
+5. 数据存储层：Neo4j图数据库
+
+ 2.1 技术栈
+
+| 组件 | 技术/框架 |
+|------|-----------|
+| 后端框架 | Python Flask |
+| 前端技术 | HTML5, CSS3, JavaScript, ECharts |
+| 数据库 | Neo4j 图数据库 |
+| NLP库 | spaCy, jieba, Transformers |
+| 机器学习 | scikit-learn, PyTorch |
+| 其他依赖 | python-Levenshtein, NumPy |
+
+ 3. 模块说明
+
+- controllers: Web控制器和路由处理
+- models: 核心引擎和数据模型
+- data_processing: 数据处理和导入工具
+- utils: 测试和实用工具
+- static: 静态资源文件
+- templates: HTML模板文件
+
+ 3.7 核心模块详解
+
+controllers/qianduanyemian.py: Flask Web应用主文件，处理Web界面的请求和响应
+models/core_engine.py: 核心问答引擎，协调各个子模块完成问题处理
+models/question_classifier.py: 问题分类器，识别用户问题的类型
+models/entity_recognizer.py: 实体识别器，从问题中提取关键实体
+models/relation_extractor.py: 关系提取器，识别实体间的关系
+models/query_builder.py: 查询构建器，根据识别结果构建数据库查询语句
+models/answer_generator.py: 答案生成器，将查询结果转换为自然语言回答
+models/knowledge_graph.py: 知识图谱连接器，与Neo4j数据库交互
+
+ 4. 核心算法
+
+ 问题分类算法
+基于机器学习的文本分类算法，使用TF-IDF特征和SVM分类器
+
+ 实体识别算法
+结合规则匹配和spaCy NER模型进行实体识别
+
+ 语义相似度计算
+使用预训练的中文BERT模型计算句子相似度
+
+ 知识图谱查询
+基于Cypher查询语言在Neo4j中检索相关信息
+
+ 5. 数据库设计
+
+系统使用Neo4j图数据库存储知识图谱数据，主要节点类型包括：
+
+- Problem（问题）
+- Symptom（故障现象）
+- Cause（故障原因）
+- Solution（解决方案）
+- Component（零部件）
+- Parameter（参数）
+
+主要关系类型包括：
+
+- HAS_SYMPTOM（有问题现象）
+- CAUSED_BY（由...引起）
+- SOLVED_BY（可通过...解决）
+- RELATED_TO（与...相关）
+- PARAMETER_OF（参数属于）
+
+ 6. API接口
+
+| 接口 | 说明 |
+|------|------|
+| GET / | 渲染主页面 |
+| POST /ask | 处理用户问题，接收JSON格式的请求，包含question字段 |
+
+ 7. 开发环境
+
+- 推荐使用Python 3.8+版本
+- IDE推荐使用PyCharm或VSCode
+- 使用Git进行版本控制
+- 依赖管理使用pip和requirements.txt文件
+
+ 8. 测试指南
+
+ 单元测试
+使用Python内置unittest框架编写单元测试
+
+ 集成测试
+通过run_tests.py脚本运行各类集成测试
+
+ 手动测试
+通过Web界面进行人工测试
