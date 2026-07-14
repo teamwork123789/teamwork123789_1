@@ -1,0 +1,38 @@
+name: Python CI Build
+
+# 1. 触发条件 (Triggers)
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+
+# 2. 任务流 (Jobs)
+jobs:
+  build:
+    # 运行环境：指定一台最新的 Ubuntu 虚拟机
+    runs-on: ubuntu-latest
+
+    # 3. 执行步骤 (Steps)
+    steps:
+    # 步骤 1：将代码仓库的内容拉取到虚拟机中
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    # 步骤 2：在虚拟机上安装 Python 环境
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.10" # 你可以改成你项目实际使用的版本
+
+    # 步骤 3：安装项目依赖
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+
+    # 步骤 4：运行测试或构建脚本（这里假设你用 pytest 进行测试）
+    - name: Run tests
+      run: |
+        # 如果你没有测试，可以换成 python main.py 或是编译打包的命令
+        pytest
