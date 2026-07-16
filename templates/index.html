@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CNC数控机床故障诊断系统</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- 引入ECharts用于知识图谱可视化 -->
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.2/dist/echarts.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="title-section">
+                    <h1>CNC数控机床故障诊断系统</h1>
+                    <p>基于知识图谱的智能问答系统，为您提供精准的故障诊断与解决方案</p>
+                </div>
+                <div class="status-section">
+                    <div class="status-indicator">
+                        <span class="status-dot active"></span>
+                        <span>系统运行中</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <!-- 历史记录区域（移到最左边） -->
+            <div class="history-panel">
+                <div class="panel-section">
+                    <h3>查询历史</h3>
+                    <div id="historyList" class="history-list">
+                        <!-- 历史记录将通过JavaScript动态添加 -->
+                    </div>
+                    <button type="button" id="clearHistoryBtn" class="clear-history-btn">清空历史</button>
+                </div>
+            </div>
+
+            <div class="chat-container">
+                <div class="chat-history" id="chatHistory">
+                    <div class="message bot-message">
+                        <div class="message-content">
+                            <p>您好！我是CNC数控机床故障诊断助手，请描述您遇到的问题，例如：</p>
+                            <ul>
+                                <li>FANUC系统显示ALM401报警怎么处理？</li>
+                                <li>伺服电机振动是什么原因？</li>
+                                <li>参数1320应该设置多少？</li><li>主轴温度过高如何解决？</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-area">
+                    <form id="questionForm">
+                   <input type="text" id="questionInput" placeholder="请输入您的问题，如：ALM401报警怎么处理？" autocomplete="off">
+                        <button type="submit">发送</button>
+                    </form>
+                    <div class="loading" id="loadingIndicator" style="display: none;">
+                        <span>正在分析中...</span>
+                    </div>
+
+                    <!-- 快速问题模板 -->
+                    <div class="quick-questions">
+                        <h4>快速提问：</h4>
+                        <div class="quick-buttons">
+                            <button type="button" onclick="quickQuestion('ALM401报警怎么处理？')">ALM401报警</button>
+                            <button type="button" onclick="quickQuestion('主轴不转的原因？')">主轴不转</button>
+                            <button type="button" onclick="quickQuestion('伺服电机振动怎么办？')">伺服电机振动</button>
+                            <button type="button" onclick="quickQuestion('参数1825')">参数1825</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-panel">
+                <!-- 知识图谱可视化区域 -->
+                <div class="panel-section">
+                    <h3>知识图谱可视化</h3>
+                    <div id="knowledgeGraph" class="knowledge-graph"></div>
+                    <p style="font-size: 0.85rem; color: #666; text-align: center; margin-top: 10px;">
+                        实时展示问题相关的知识图谱结构
+                    </p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 详细历史记录模态框 -->
+    <div id="historyModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeHistoryModal()">&times;</span>
+            <h2>详细历史记录</h2>
+            <div id="detailedHistory"></div>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
